@@ -1,0 +1,51 @@
+name: Cerebral Atlas validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'atlas.html'
+      - 'atlas-xr.html'
+      - 'atlas-white-matter.js'
+      - 'tests/atlas-*.mjs'
+      - '.github/workflows/atlas-validation.yml'
+  pull_request:
+    paths:
+      - 'atlas.html'
+      - 'atlas-xr.html'
+      - 'atlas-white-matter.js'
+      - 'tests/atlas-*.mjs'
+      - '.github/workflows/atlas-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run offline regression checks
+        run: node tests/atlas-regression.mjs | tee atlas-regression.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-regression-report
+          path: atlas-regression.json
+          retention-days: 14
+  capsule-source-fidelity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download pinned source and benchmark reconstruction
+        run: node tests/atlas-capsule-benchmark.mjs | tee atlas-capsule-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-capsule-benchmark
+          path: atlas-capsule-benchmark.json
+          retention-days: 14
