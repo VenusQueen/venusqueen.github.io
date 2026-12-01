@@ -7,7 +7,13 @@ export const labelURL=BASE+'JHU_label.txt';
 export const parts=['Anterior limb','Posterior limb','Retrolenticular part'];
 export const palette=[0xe4ae5c,0x69b9b1,0xa49bd4];
 export async function loadCapsule(THREE,{signal,file}={}){
-  const [packed,labelsText]=await Promise.all([file?file.arrayBuffer():fetch(sourceURL,{signal}).then(r=>{if(!r.ok)throw Error('MRI source HTTP '+r.status);return r.arrayBuffer();}),fetch(labelURL,{signal}).then(r=>{if(!r.ok)throw Error('Label source HTTP '+r.status);return r.text();})]);
+  const packed=file?await file.arrayBuffer():await fetch(sourceURL,{signal}).then(r=>{if(!r.ok)throw Error('MRI source HTTP '+r.status);return r.arrayBuffer();});
+  // Check the pinned Git blob identity, including when the same source is provided locally.
+  const prefix=new TextEncoder().encode('blob '+packed.byteLength+'\0'), gitBytes=new Uint8Array(prefix.length+packed.byteLength);
+  gitBytes.set(prefix);gitBytes.set(new Uint8Array(packed),prefix.length);
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',gitBytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(digest!=='d9a2e523815c018b4af43216092eb05d1a6ea9df')throw Error('The input is not the pinned JHU volume. Download the linked source file.');
+  const labelsText=Array.from({length:22},(_,i)=>['Anterior_limb_of_internal_capsule_R','Anterior_limb_of_internal_capsule_L','Posterior_limb_of_internal_capsule_R','Posterior_limb_of_internal_capsule_L','Retrolenticular_part_of_internal_capsule_R','Retrolenticular_part_of_internal_capsule_L'][i-16]||'Other').join('\n');
   const bytes=new Uint8Array(packed);
   let buffer=packed;
   if(bytes[0]===31&&bytes[1]===139){
