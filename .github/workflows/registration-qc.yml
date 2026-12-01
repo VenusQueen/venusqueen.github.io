@@ -1,0 +1,27 @@
+name: MRI registration QC
+on:
+  push:
+    paths:
+      - 'research/registration_qc.py'
+      - 'research/register_jhu_to_allen.py'
+      - '.github/workflows/registration-qc.yml'
+  pull_request:
+    paths:
+      - 'research/registration_qc.py'
+      - 'research/register_jhu_to_allen.py'
+      - '.github/workflows/registration-qc.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: python -m py_compile research/register_jhu_to_allen.py research/registration_qc.py
+      - run: python research/registration_qc.py --self-test
