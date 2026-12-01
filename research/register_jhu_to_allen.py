@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import nibabel as nib
-from scipy.ndimage import binary_erosion, distance_transform_edt
+from registration_qc import metrics, moving_to_fixed_ras
 
 PINNED_JHU_BLOB = "d9a2e523815c018b4af43216092eb05d1a6ea9df"
 LABELS = range(17, 23)
@@ -43,29 +43,6 @@ def inspect(path, label=False):
                  "shape": list(img.shape), "affine_RAS_mm": a.tolist(),
                  "axis_codes": list(nib.aff2axcodes(a)),
                  "voxel_size_mm": list(map(float, nib.affines.voxel_sizes(a)))}
-
-def metrics(a, b, affine):
-    """Same-grid binary masks; HD95 uses physical distances, no interpolation."""
-    a, b = a.astype(bool), b.astype(bool)
-    if not a.any() or not b.any():
-        raise ValueError("Cannot benchmark an empty label")
-    A = affine[:3, :3]
-    spacing = np.linalg.norm(A, axis=0)
-    normalized = A / spacing
-    if not np.allclose(normalized.T @ normalized, np.eye(3), atol=1e-5):
-        raise ValueError("HD95 needs an orthogonal grid")
-    sa = a & ~binary_erosion(a)
-    sb = b & ~binary_erosion(b)
-    da = distance_transform_edt(~sa, sampling=spacing)[sb]
-    db = distance_transform_edt(~sb, sampling=spacing)[sa]
-    ca = nib.affines.apply_affine(affine, np.argwhere(a).mean(0))
-    cb = nib.affines.apply_affine(affine, np.argwhere(b).mean(0))
-    voxel_volume = abs(np.linalg.det(A))
-    return {"dice": float(2 * np.count_nonzero(a & b) / (a.sum() + b.sum())),
-            "hd95_mm": float(max(np.percentile(da, 95), np.percentile(db, 95))),
-            "centroid_error_mm": float(np.linalg.norm(ca - cb)),
-            "candidate_volume_mm3": float(a.sum() * voxel_volume),
-            "reference_volume_mm3": float(b.sum() * voxel_volume)}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -110,8 +87,9 @@ def main():
     tx = reg["fwdtransforms"]
     affine_tx = ants.read_transform(tx[0])
     params = np.asarray(affine_tx.parameters)
-    if params.size != 12 or np.linalg.det(params[:9].reshape(3, 3)) <= 0:
-        raise RuntimeError("Unexpected or reflecting affine")
+    if len(tx) != 1:
+        raise RuntimeError("Expected a single affine transform")
+    moving_to_fixed_ras(params, affine_tx.fixed_parameters)
     warped = ants.apply_transforms(fixed=fixed_a, moving=labels_a,
                                     transformlist=tx, interpolator="genericLabel")
     out_label = args.out / "jhu_labels_provisional.nii.gz"
@@ -154,6 +132,8 @@ def main():
         if refp["sha256"] == rp["sha256"]:
             p.error("Cannot call identical data an independent reference")
         refdata = np.rint(ref.get_fdata()).astype(np.int32)
+        if all(np.array_equal(data == l, refdata == l) for l in LABELS):
+            p.error("Identical capsule masks are not an independent comparison")
         report["independent_comparison"] = {"provenance": ip, "reference": refp,
             "per_label": [{"label": l, **metrics(data == l, refdata == l, result.affine)} for l in LABELS]}
     (args.out / "registration_report.json").write_text(json.dumps(report, indent=2))
