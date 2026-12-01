@@ -85,9 +85,11 @@ function setHash(ar){const hash=ar?'#ar':'';if(location.hash!==hash)history.repl
 $('mode-ar').addEventListener('click',()=>{setHash(true);initAR();});
 $('mode-segments').addEventListener('click',()=>setHash(false));
 if($('mode-plates'))$('mode-plates').addEventListener('click',()=>setHash(false));
+const historical=document.querySelector('.xr-mode a[href="#anatomical-plates"]');if(historical)historical.addEventListener('click',()=>setHash(false));
 if($('ar-to-plates'))$('ar-to-plates').addEventListener('click',()=>setHash(false));
 function directEntry(){if(location.hash==='#ar')$('mode-ar').click();}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',directEntry,{once:true});else queueMicrotask(directEntry);
+// Static modules run before DOMContentLoaded; wait for the studio's mode listeners.
+if(document.readyState==='complete')directEntry();else document.addEventListener('DOMContentLoaded',directEntry,{once:true});
 window.addEventListener('hashchange',()=>{if(location.hash==='#ar')$('mode-ar').click();});
 
 </script><script type="module">
