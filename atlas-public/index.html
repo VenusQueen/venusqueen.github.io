@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerebral Atlas | Research Prototype</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #090e19;
+    color: #e1e8f4;
+    font-family: system-ui, sans-serif;
+}
+#layout {
+    display: flex;
+    height: 100vh;
+}
+#sidebar {
+    width: 320px;
+    padding: 22px;
+    background: #101827;
+    overflow-y: auto;
+    border-right: 1px solid #293345;
+}
+h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    margin: 0 0 8px;
+    color: #e7d5ad;
+    font-size: 28px;
+}
+p {
+    font-size: 12px;
+    color: #9eacc1;
+    line-height: 1.6;
+}
+#view {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+}
+canvas { display: block; }
+button, input {
+    font: inherit;
+    color: #e1e8f4;
+    background: #1c293b;
+    border: 1px solid #36465e;
+    border-radius: 7px;
+    padding: 10px;
+}
+button {
+    cursor: pointer;
+    margin: 3px 0;
+    width: 100%;
+    text-align: left;
+}
+button:hover { background: #30435b; }
+#search {
+    width: 100%;
+    margin: 15px 0;
+}
+.region {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 2px;
+    font-size: 12px;
+    border-bottom: 1px solid #243044;
+}
+.region input { accent-color: #c7aa77; }
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+#status {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    font-size: 13px;
+    color: #cbd5e1;
+    pointer-events: none;
+}
+#footer {
+    position: absolute;
+    bottom: 16px;
+    left: 18px;
+    color: #8796aa;
+    font-size: 11px;
+    pointer-events: none;
+}
+body {
+    background: #fffdf6;
+    color: #293d48;
+}
+#sidebar {
+    background: #f5efe1;
+    border-right: 1px solid #b4a179;
+}
+h1 { color: #293d48; }
+p { color: #756c60; }
+button, input {
+    background: #fffdf6;
+    color: #293d48;
+    border-color: #b4a179;
+}
+button:hover { background: #e7dfce; }
+.region { border-color: #b4a17944; }
+@media(max-width:700px) {
+    #layout {
+        flex-direction: column-reverse;
+    }
+    #sidebar {
+        width: 100%;
+        height: 44vh;
+        padding: 14px;
+    }
+    #view {
+        height: 56vh;
+        flex: none;
+    }
+}
+</style>
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+    }
+}
+</script>
+
+<style id="atlas-viewer-polish">
+* {
+    box-sizing: border-box;
+}
+
+#sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: #b4a179 #f5efe1;
+}
+
+button {
+    border-radius: 5px;
+    transition: background 150ms ease;
+}
+
+button:focus-visible, input:focus-visible {
+    outline: 2px solid #a36c32;
+    outline-offset: 2px;
+}
+
+.region {
+    line-height: 1.5;
+    min-height: 40px;
+}
+
+@media(max-width:700px) {
+    body:has(> #sidebar),
+    #layout {
+        display: flex;
+        flex-direction: column-reverse;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    #sidebar {
+        width: 100% !important;
+        flex: 0 0 44% !important;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 14px;
+        border-right: none;
+        border-top: 1px solid #b4a179;
+    }
+
+    #view {
+        width: 100% !important;
+        flex: 1 1 56% !important;
+        min-height: 0;
+        height: auto !important;
+    }
+
+    button {
+        min-height: 44px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+<div id="layout">
+    <aside id="sidebar">
+        <h1>Cerebral Atlas</h1>
+        <p>Public research preview v0.1<br>
+        Allen reference anatomy</p>
+
+        <p id="summary">Loading anatomical metadata...</p>
+
+        <button id="all">Load all structures (83.47 MB)</button>
+        <button id="none">Hide all structures</button>
+        <button id="capsule">Show putamen only</button>
+        <button id="deep">Explore deep-brain structures</button>
+        <button id="reset">Fit visible structures</button>
+
+        <input id="search" placeholder="Search anatomy...">
+        <div id="regions"></div>
+
+        <p>
+            Derived from the Allen Human Reference Atlas.
+            Display-only model. Not clinically validated.
+        </p>
+    
+<p>
+<a href="../atlas.html">Return to Cerebral Atlas</a>
+</p>
+
+<p>
+<strong>Data attribution</strong><br>
+Allen Human Reference Atlas - 3D, 2020.
+Version 1.0.0. RRID:SCR_017764.
+Copyright 2019 Allen Institute for Brain Science.
+</p>
+
+<p>
+<a href="https://creativecommons.org/licenses/by/4.0/"
+target="_blank" rel="noopener">CC BY 4.0</a>
+|
+<a href="https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405"
+target="_blank" rel="noopener">Original dataset</a>
+|
+<a href="methods.html">Methods and limitations</a>
+</p>
+
+</aside>
+
+    <main id="view">
+        <div id="status">Loading anatomical manifest...</div>
+        <div id="footer">
+            Drag to rotate | Scroll to zoom | Right drag to pan
+        </div>
+    </main>
+</div>
+
+<script type="module">
+
+import * as THREE from 'three';
+import { OrbitControls } from
+    'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from
+    'three/addons/loaders/GLTFLoader.js';
+
+const view = document.getElementById('view');
+const status = document.getElementById('status');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x090e19);
+
+const camera = new THREE.PerspectiveCamera(
+    40, view.clientWidth / view.clientHeight,
+    0.001, 10
+);
+
+const renderer = new THREE.WebGLRenderer({
+    antialias: true
+});
+
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 1.25)
+);
+
+renderer.setSize(
+    view.clientWidth, view.clientHeight
+);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+view.prepend(renderer.domElement);
+
+const controls = new OrbitControls(
+    camera, renderer.domElement
+);
+
+controls.enableDamping = true;
+
+scene.add(
+    new THREE.HemisphereLight(
+        0xffffff, 0x536079, 2.2
+    )
+);
+
+const key = new THREE.DirectionalLight(
+    0xffffff, 3
+);
+
+key.position.set(1, 2, 2);
+scene.add(key);
+
+const fill = new THREE.DirectionalLight(
+    0xa8c4ff, 1.5
+);
+
+fill.position.set(-2, 1, -1);
+scene.add(fill);
+
+const entries = [];
+const loader = new GLTFLoader();
+
+const MAX_CONCURRENT = 3;
+
+let active = 0;
+let payloadBytes = 0;
+let fitPending = false;
+let framePending = false;
+
+controls.enableDamping = false;
+
+const capsuleNames = {
+    anterior_R: 'Anterior limb - right',
+    anterior_L: 'Anterior limb - left',
+    posterior_R: 'Posterior limb - right',
+    posterior_L: 'Posterior limb - left',
+    retrolenticular_R: 'Retrolenticular part - right',
+    retrolenticular_L: 'Retrolenticular part - left'
+};
+
+const capsuleColors = {
+    anterior: '#EB9A41',
+    posterior: '#DD4D70',
+    retrolenticular: '#9772DC'
+};
+
+const deepLabels = new Set([
+    10335, 10336, 10337,
+    10338, 10343, 10344, 10390
+]);
+
+function redraw() {
+    if (framePending) return;
+
+    framePending = true;
+
+    requestAnimationFrame(() => {
+        framePending = false;
+        renderer.render(scene, camera);
+    });
+}
+
+controls.addEventListener('change', redraw);
+
+function fitVisible() {
+    const bounds = new THREE.Box3();
+
+    for (const e of entries) {
+        if (e.wanted && e.object) {
+            bounds.union(
+                new THREE.Box3().setFromObject(e.object)
+            );
+        }
+    }
+
+    if (bounds.isEmpty()) return;
+
+    const center = bounds.getCenter(
+        new THREE.Vector3()
+    );
+
+    const radius = Math.max(
+        bounds.getSize(new THREE.Vector3()).length() / 2,
+        0.005
+    );
+
+    const vfov = THREE.MathUtils.degToRad(camera.fov);
+
+    const hfov = 2 * Math.atan(
+        Math.tan(vfov / 2) * camera.aspect
+    );
+
+    const distance = radius /
+        Math.sin(Math.min(vfov, hfov) / 2);
+
+    const direction = new THREE.Vector3(
+        1, 0.6, 1.4
+    ).normalize();
+
+    camera.position.copy(center).addScaledVector(
+        direction, distance * 1.15
+    );
+
+    controls.target.copy(center);
+    controls.update();
+    redraw();
+}
+
+function updateStatus() {
+    const loaded = entries.filter(e => e.object).length;
+
+    const visible = entries.filter(
+        e => e.object && e.wanted
+    ).length;
+
+    const requested = entries.filter(
+        e => e.wanted
+    ).length;
+
+    const failures = entries.filter(
+        e => e.wanted && e.error
+    ).length;
+
+    document.getElementById('summary').textContent =
+        `${visible} visible / ${entries.length} structures`;
+
+    status.textContent =
+        `${visible}/${requested} selected loaded | ` +
+        `${loaded}/${entries.length} cached | ` +
+        `${(payloadBytes / 1e6).toFixed(2)} MB received` +
+        (active ? ` | Loading ${active}` : '') +
+        (failures ? ` | ${failures} failed` : '');
+}
+
+function renderList() {
+    const query = document.getElementById('search')
+        .value.toLowerCase().trim();
+
+    const list = document.getElementById('regions');
+    list.replaceChildren();
+
+    for (const e of entries) {
+        const searchText =
+            `${e.title} ${e.name} ${e.source}` +
+            (e.source === 'JHU' ? ' internal capsule' : '');
+
+        if (!searchText.toLowerCase().includes(query)) {
+            continue;
+        }
+
+        const row = document.createElement('label');
+        row.className = 'region';
+
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        check.checked = e.wanted;
+
+        check.onchange = () => {
+            const hadVisible = entries.some(
+                x => x.wanted && x.object
+            );
+
+            e.wanted = check.checked;
+            e.error = null;
+
+            if (e.object) {
+                e.object.visible = e.wanted;
+            }
+
+            if (!hadVisible && e.wanted) {
+                fitPending = true;
+            }
+
+            pump();
+            redraw();
+        };
+
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.background = e.color;
+
+        const label = document.createElement('span');
+
+        let suffix = '';
+
+        if (e.loading) suffix = ' (loading)';
+        else if (e.error) suffix = ' (failed)';
+        else if (e.object) suffix = ' (ready)';
+
+        label.textContent = e.title + suffix;
+        label.title = e.error || e.title;
+
+        row.append(check, dot, label);
+        list.appendChild(row);
+    }
+
+    updateStatus();
+}
+
+async function sha256(buffer) {
+    const hash = await crypto.subtle.digest(
+        'SHA-256', buffer
+    );
+
+    return Array.from(new Uint8Array(hash))
+        .map(x => x.toString(16).padStart(2, '0'))
+        .join('');
+}
+
+async function loadEntry(e) {
+    e.loading = true;
+    active += 1;
+
+    try {
+        const response = await fetch(e.asset);
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const compressed = await response.arrayBuffer();
+
+        payloadBytes += compressed.byteLength;
+
+        if (await sha256(compressed) !== e.sha256) {
+            throw new Error('Compressed checksum mismatch');
+        }
+
+        const stream = new Blob([compressed])
+            .stream()
+            .pipeThrough(new DecompressionStream('gzip'));
+
+        const data = await new Response(stream)
+            .arrayBuffer();
+
+        if (await sha256(data) !== e.glb_sha256) {
+            throw new Error('GLB checksum mismatch');
+        }
+
+        const gltf = await loader.parseAsync(
+            data, new URL('.', response.url).href
+        );
+
+        let triangles = 0;
+        const names = [];
+
+        gltf.scene.traverse(obj => {
+            if (!obj.isMesh) return;
+
+            names.push(obj.name);
+
+            const g = obj.geometry;
+
+            triangles += (
+                g.index
+                    ? g.index.count
+                    : g.attributes.position.count
+            ) / 3;
+
+            if (g.index) {
+                g.computeVertexNormals();
+            }
+
+            obj.material = obj.material.clone();
+            obj.material.flatShading = false;
+            obj.material.roughness = 0.85;
+            obj.material.metalness = 0;
+        });
+
+        if (
+            names.length !== 1 ||
+            names[0] !== e.name
+        ) {
+            throw new Error('Anatomical name mismatch');
+        }
+
+        if (triangles !== e.triangles) {
+            throw new Error('Triangle count mismatch');
+        }
+
+        e.object = gltf.scene;
+        e.object.visible = e.wanted;
+
+        scene.add(e.object);
+
+        console.log('ASSET VERIFIED', {
+            name: e.name,
+            triangles,
+            compressedBytes: compressed.byteLength
+        });
+
+    } catch (error) {
+        e.error = error.message;
+        console.error(e.name, error);
+    } finally {
+        e.loading = false;
+        active -= 1;
+
+        pump();
+        redraw();
+    }
+}
+
+function pump() {
+    while (active < MAX_CONCURRENT) {
+        const next = entries.find(e =>
+            e.wanted &&
+            !e.object &&
+            !e.loading &&
+            !e.error
+        );
+
+        if (!next) break;
+
+        loadEntry(next);
+    }
+
+    if (active === 0 && fitPending) {
+        fitPending = false;
+        fitVisible();
+    }
+
+    renderList();
+}
+
+function selectStructures(predicate) {
+    for (const e of entries) {
+        e.wanted = predicate(e);
+
+        if (e.wanted) e.error = null;
+
+        if (e.object) {
+            e.object.visible = e.wanted;
+        }
+    }
+
+    fitPending = true;
+    pump();
+    redraw();
+}
+
+document.getElementById('search').oninput = renderList;
+
+document.getElementById('all').onclick =
+    () => selectStructures(() => true);
+
+document.getElementById('none').onclick =
+    () => selectStructures(() => false);
+
+document.getElementById('capsule').onclick =
+    () => selectStructures(e => e.label_id === 10338);
+
+document.getElementById('deep').onclick =
+    () => selectStructures(e =>
+        deepLabels.has(e.label_id)
+    );
+
+document.getElementById('reset').onclick = fitVisible;
+
+new ResizeObserver(() => {
+    if (!view.clientWidth || !view.clientHeight) return;
+
+    camera.aspect = view.clientWidth / view.clientHeight;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(
+        view.clientWidth,
+        view.clientHeight
+    );
+
+    redraw();
+}).observe(view);
+
+async function readJSON(url) {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`${url}: HTTP ${response.status}`);
+    }
+
+    return response.json();
+}
+
+async function main() {
+    if (
+        typeof DecompressionStream === 'undefined' ||
+        !crypto.subtle
+    ) {
+        throw new Error(
+            'Required browser features unavailable'
+        );
+    }
+
+    const [manifest, metadata] = await Promise.all([
+        readJSON('atlas_manifest.json'),
+        readJSON('atlas_metadata.json')
+    ]);
+
+    const info = new Map(
+        metadata.meshes.map(m => [m.name, m])
+    );
+
+    if (
+        manifest.assets.length !== 141 ||
+        new Set(manifest.assets.map(a => a.name)).size !== 141
+    ) {
+        throw new Error('Invalid anatomical asset manifest');
+    }
+
+    for (const a of manifest.assets) {
+        const m = info.get(a.name);
+
+        if (!m) {
+            throw new Error(`Missing metadata: ${a.name}`);
+        }
+
+        const key = a.name.replace('JHU_', '');
+
+        const title = a.source === 'JHU'
+            ? capsuleNames[key] || a.name
+            : m.anatomical_name || a.name;
+
+        const color = a.source === 'JHU'
+            ? capsuleColors[key.split('_')[0]] || '#d4a36a'
+            : '#' + (m.color_hex || 'd4a36a');
+
+        entries.push({
+            ...a,
+            title,
+            color,
+            object: null,
+            wanted: false,
+            loading: false,
+            error: null
+        });
+    }
+
+    entries.sort((a, b) =>
+        a.title.localeCompare(b.title)
+    );
+
+    console.log('MANIFEST VERIFIED', entries.length);
+
+    // Load the putamen initially.
+    selectStructures(e => e.label_id === 10338);
+}
+
+main().catch(error => {
+    status.textContent = 'ERROR: ' + error.message;
+    console.error(error);
+});
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,991 @@
+{
+  "meshes": [
+    {
+      "name": "Allen_10307_OB",
+      "source": "Allen",
+      "label_id": 10307,
+      "anatomical_name": "olfactory bulb",
+      "color_hex": "D1CEE2"
+    },
+    {
+      "name": "Allen_10308_AON",
+      "source": "Allen",
+      "label_id": 10308,
+      "anatomical_name": "anterior olfactory nucleus",
+      "color_hex": "AA9DC6"
+    },
+    {
+      "name": "Allen_10311_Pir",
+      "source": "Allen",
+      "label_id": 10311,
+      "anatomical_name": "piriform cortex",
+      "color_hex": "AA9DC6"
+    },
+    {
+      "name": "Allen_10329_FI",
+      "source": "Allen",
+      "label_id": 10329,
+      "anatomical_name": "frontal agranular insular cortex (area FI)",
+      "color_hex": "C1A68F"
+    },
+    {
+      "name": "Allen_10330_TI",
+      "source": "Allen",
+      "label_id": 10330,
+      "anatomical_name": "temporal agranular insular cortex (area TI)",
+      "color_hex": "B5967F"
+    },
+    {
+      "name": "Allen_10335_CaH",
+      "source": "Allen",
+      "label_id": 10335,
+      "anatomical_name": "head of caudate",
+      "color_hex": "91A06E"
+    },
+    {
+      "name": "Allen_10336_CaB",
+      "source": "Allen",
+      "label_id": 10336,
+      "anatomical_name": "body of caudate",
+      "color_hex": "99A677"
+    },
+    {
+      "name": "Allen_10337_CaT",
+      "source": "Allen",
+      "label_id": 10337,
+      "anatomical_name": "tail of caudate",
+      "color_hex": "91A06E"
+    },
+    {
+      "name": "Allen_10338_Pu",
+      "source": "Allen",
+      "label_id": 10338,
+      "anatomical_name": "putamen",
+      "color_hex": "A8B485"
+    },
+    {
+      "name": "Allen_10339_NAC",
+      "source": "Allen",
+      "label_id": 10339,
+      "anatomical_name": "nucleus accumbens",
+      "color_hex": "91A06E"
+    },
+    {
+      "name": "Allen_10343_GPe",
+      "source": "Allen",
+      "label_id": 10343,
+      "anatomical_name": "external segment of globus pallidus",
+      "color_hex": "D7E0BF"
+    },
+    {
+      "name": "Allen_10344_GPi",
+      "source": "Allen",
+      "label_id": 10344,
+      "anatomical_name": "internal segment of globus pallidus",
+      "color_hex": "D0D9B2"
+    },
+    {
+      "name": "Allen_10346_Cla",
+      "source": "Allen",
+      "label_id": 10346,
+      "anatomical_name": "claustrum",
+      "color_hex": "AADBCE"
+    },
+    {
+      "name": "Allen_10349_BF",
+      "source": "Allen",
+      "label_id": 10349,
+      "anatomical_name": "basal forebrain",
+      "color_hex": "DDDDAF"
+    },
+    {
+      "name": "Allen_10350_SEP",
+      "source": "Allen",
+      "label_id": 10350,
+      "anatomical_name": "septal nuclei",
+      "color_hex": "CACA92"
+    },
+    {
+      "name": "Allen_10361_AMY",
+      "source": "Allen",
+      "label_id": 10361,
+      "anatomical_name": "amygdaloid complex",
+      "color_hex": "C9E2B1"
+    },
+    {
+      "name": "Allen_10362_AAA",
+      "source": "Allen",
+      "label_id": 10362,
+      "anatomical_name": "anterior amygdaloid area",
+      "color_hex": "C0DD9D"
+    },
+    {
+      "name": "Allen_10363_CEN",
+      "source": "Allen",
+      "label_id": 10363,
+      "anatomical_name": "central nuclear group",
+      "color_hex": "AFD58A"
+    },
+    {
+      "name": "Allen_10367_La",
+      "source": "Allen",
+      "label_id": 10367,
+      "anatomical_name": "lateral nucleus",
+      "color_hex": "A6D17A"
+    },
+    {
+      "name": "Allen_10368_BL",
+      "source": "Allen",
+      "label_id": 10368,
+      "anatomical_name": "basolateral nucleus (basal nucleus)",
+      "color_hex": "89BA46"
+    },
+    {
+      "name": "Allen_10369_BM",
+      "source": "Allen",
+      "label_id": 10369,
+      "anatomical_name": "basomedial nucleus (accessory basal nucleus)",
+      "color_hex": "9CCC66"
+    },
+    {
+      "name": "Allen_10374_CoA",
+      "source": "Allen",
+      "label_id": 10374,
+      "anatomical_name": "anterior cortical nucleus",
+      "color_hex": "89BA46"
+    },
+    {
+      "name": "Allen_10375_CoP",
+      "source": "Allen",
+      "label_id": 10375,
+      "anatomical_name": "posterior cortical nucleus",
+      "color_hex": "92C851"
+    },
+    {
+      "name": "Allen_10376_Me",
+      "source": "Allen",
+      "label_id": 10376,
+      "anatomical_name": "medial nucleus",
+      "color_hex": "9CCC66"
+    },
+    {
+      "name": "Allen_10377_AHA",
+      "source": "Allen",
+      "label_id": 10377,
+      "anatomical_name": "amygdalohippocampal area",
+      "color_hex": "89BA46"
+    },
+    {
+      "name": "Allen_10384_BNST",
+      "source": "Allen",
+      "label_id": 10384,
+      "anatomical_name": "bed nucleus of stria terminalis",
+      "color_hex": "A9D7AE"
+    },
+    {
+      "name": "Allen_10390_THM",
+      "source": "Allen",
+      "label_id": 10390,
+      "anatomical_name": "thalamus",
+      "color_hex": "E4CCE3"
+    },
+    {
+      "name": "Allen_10392_ANC",
+      "source": "Allen",
+      "label_id": 10392,
+      "anatomical_name": "anterior nuclear complex of thalamus",
+      "color_hex": "BF89BC"
+    },
+    {
+      "name": "Allen_10396_LD",
+      "source": "Allen",
+      "label_id": 10396,
+      "anatomical_name": "lateral dorsal nucleus of thalamus",
+      "color_hex": "B67BB4"
+    },
+    {
+      "name": "Allen_10398_MD",
+      "source": "Allen",
+      "label_id": 10398,
+      "anatomical_name": "mediodorsal nucleus of thalamus",
+      "color_hex": "B067A9"
+    },
+    {
+      "name": "Allen_10403_Re",
+      "source": "Allen",
+      "label_id": 10403,
+      "anatomical_name": "reuniens nucleus (medioventral nucleus) of thalamus",
+      "color_hex": "95498A"
+    },
+    {
+      "name": "Allen_10408_LP",
+      "source": "Allen",
+      "label_id": 10408,
+      "anatomical_name": "lateral posterior nucleus of thalamus",
+      "color_hex": "B067A9"
+    },
+    {
+      "name": "Allen_10409_Pul",
+      "source": "Allen",
+      "label_id": 10409,
+      "anatomical_name": "pulvinar of thalamus",
+      "color_hex": "B067A9"
+    },
+    {
+      "name": "Allen_10417_VA",
+      "source": "Allen",
+      "label_id": 10417,
+      "anatomical_name": "ventral anterior nucleus of thalamus",
+      "color_hex": "A554A0"
+    },
+    {
+      "name": "Allen_10420_VL",
+      "source": "Allen",
+      "label_id": 10420,
+      "anatomical_name": "ventral lateral nucleus of thalamus",
+      "color_hex": "B067A9"
+    },
+    {
+      "name": "Allen_10424_VPL",
+      "source": "Allen",
+      "label_id": 10424,
+      "anatomical_name": "ventral posterior lateral nucleus",
+      "color_hex": "9E4C94"
+    },
+    {
+      "name": "Allen_10425_VPM",
+      "source": "Allen",
+      "label_id": 10425,
+      "anatomical_name": "ventral posterior medial nucleus",
+      "color_hex": "9E4C94"
+    },
+    {
+      "name": "Allen_10430_DLG",
+      "source": "Allen",
+      "label_id": 10430,
+      "anatomical_name": "dorsal lateral geniculate nucleus",
+      "color_hex": "8C4685"
+    },
+    {
+      "name": "Allen_10434_MG",
+      "source": "Allen",
+      "label_id": 10434,
+      "anatomical_name": "medial geniculate nuclei",
+      "color_hex": "B67BB4"
+    },
+    {
+      "name": "Allen_10449_CM",
+      "source": "Allen",
+      "label_id": 10449,
+      "anatomical_name": "centromedian nucleus of thalamus",
+      "color_hex": "B67BB4"
+    },
+    {
+      "name": "Allen_10450_Pf",
+      "source": "Allen",
+      "label_id": 10450,
+      "anatomical_name": "parafascicular nucleus of thalamus",
+      "color_hex": "B067A9"
+    },
+    {
+      "name": "Allen_10452_HN",
+      "source": "Allen",
+      "label_id": 10452,
+      "anatomical_name": "habenular nuclei",
+      "color_hex": "B67BB4"
+    },
+    {
+      "name": "Allen_10460_Pin",
+      "source": "Allen",
+      "label_id": 10460,
+      "anatomical_name": "pineal body",
+      "color_hex": "773671"
+    },
+    {
+      "name": "Allen_10463_ZI",
+      "source": "Allen",
+      "label_id": 10463,
+      "anatomical_name": "zona incerta",
+      "color_hex": "B067A9"
+    },
+    {
+      "name": "Allen_10466_STH",
+      "source": "Allen",
+      "label_id": 10466,
+      "anatomical_name": "subthalamic nucleus",
+      "color_hex": "B799C4"
+    },
+    {
+      "name": "Allen_10467_HTH",
+      "source": "Allen",
+      "label_id": 10467,
+      "anatomical_name": "hypothalamus",
+      "color_hex": "E4C9D9"
+    },
+    {
+      "name": "Allen_10468_HTHpo",
+      "source": "Allen",
+      "label_id": 10468,
+      "anatomical_name": "preoptic region of HTH",
+      "color_hex": "DBABC8"
+    },
+    {
+      "name": "Allen_10473_HTHso",
+      "source": "Allen",
+      "label_id": 10473,
+      "anatomical_name": "supraoptic region of HTH",
+      "color_hex": "CF97B9"
+    },
+    {
+      "name": "Allen_10483_HTHtub",
+      "source": "Allen",
+      "label_id": 10483,
+      "anatomical_name": "tuberal region of HTH",
+      "color_hex": "DBABC8"
+    },
+    {
+      "name": "Allen_10495_HTHma",
+      "source": "Allen",
+      "label_id": 10495,
+      "anatomical_name": "mammillary region of HTH",
+      "color_hex": "C484A9"
+    },
+    {
+      "name": "Allen_10557_FWM",
+      "source": "Allen",
+      "label_id": 10557,
+      "anatomical_name": "white matter of forebrain",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_10559_ac",
+      "source": "Allen",
+      "label_id": 10559,
+      "anatomical_name": "anterior commissure",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_10561_cc",
+      "source": "Allen",
+      "label_id": 10561,
+      "anatomical_name": "corpus callosum",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_10576_fx",
+      "source": "Allen",
+      "label_id": 10576,
+      "anatomical_name": "fornix",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_10586_mtt",
+      "source": "Allen",
+      "label_id": 10586,
+      "anatomical_name": "mammillothalamic tract",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_10589_ot",
+      "source": "Allen",
+      "label_id": 10589,
+      "anatomical_name": "optic tract",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_10597_aLV",
+      "source": "Allen",
+      "label_id": 10597,
+      "anatomical_name": "anterior horn of lateral ventricle",
+      "color_hex": "231F20"
+    },
+    {
+      "name": "Allen_10598_bLV",
+      "source": "Allen",
+      "label_id": 10598,
+      "anatomical_name": "body of lateral ventricle",
+      "color_hex": "231F20"
+    },
+    {
+      "name": "Allen_10599_pLV",
+      "source": "Allen",
+      "label_id": 10599,
+      "anatomical_name": "posterior horn of lateral ventricle",
+      "color_hex": "231F20"
+    },
+    {
+      "name": "Allen_10600_iLV",
+      "source": "Allen",
+      "label_id": 10600,
+      "anatomical_name": "inferior horn of lateral ventricle",
+      "color_hex": "231F20"
+    },
+    {
+      "name": "Allen_10602_3V",
+      "source": "Allen",
+      "label_id": 10602,
+      "anatomical_name": "third ventricle",
+      "color_hex": "231F20"
+    },
+    {
+      "name": "Allen_10658_CBV",
+      "source": "Allen",
+      "label_id": 10658,
+      "anatomical_name": "cerebellar vermis",
+      "color_hex": "76A2D5"
+    },
+    {
+      "name": "Allen_10660_CbDN",
+      "source": "Allen",
+      "label_id": 10660,
+      "anatomical_name": "cerebellar deep nuclei",
+      "color_hex": "3E80BA"
+    },
+    {
+      "name": "Allen_10668_HWM",
+      "source": "Allen",
+      "label_id": 10668,
+      "anatomical_name": "white matter of hindbrain",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_12073_olt",
+      "source": "Allen",
+      "label_id": 12073,
+      "anatomical_name": "olfactory tract",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_12114_PrCG",
+      "source": "Allen",
+      "label_id": 12114,
+      "anatomical_name": "precentral gyrus",
+      "color_hex": "EDCF37"
+    },
+    {
+      "name": "Allen_12115_SFG",
+      "source": "Allen",
+      "label_id": 12115,
+      "anatomical_name": "superior frontal gyrus",
+      "color_hex": "D4B235"
+    },
+    {
+      "name": "Allen_12116_MFG",
+      "source": "Allen",
+      "label_id": 12116,
+      "anatomical_name": "middle frontal gyrus",
+      "color_hex": "D4B235"
+    },
+    {
+      "name": "Allen_12118_IFGtr",
+      "source": "Allen",
+      "label_id": 12118,
+      "anatomical_name": "inferior frontal gyrus, triangular part",
+      "color_hex": "C2A335"
+    },
+    {
+      "name": "Allen_12119_IFGop",
+      "source": "Allen",
+      "label_id": 12119,
+      "anatomical_name": "inferior frontal gyrus, opercular part",
+      "color_hex": "C2A335"
+    },
+    {
+      "name": "Allen_12121_ReG",
+      "source": "Allen",
+      "label_id": 12121,
+      "anatomical_name": "gyrus rectus (straight gyrus)",
+      "color_hex": "B8A26D"
+    },
+    {
+      "name": "Allen_12122_MOrG",
+      "source": "Allen",
+      "label_id": 12122,
+      "anatomical_name": "medial orbital gyrus",
+      "color_hex": "CAB781"
+    },
+    {
+      "name": "Allen_12123_AOrG",
+      "source": "Allen",
+      "label_id": 12123,
+      "anatomical_name": "anterior intermediate orbital gyrus",
+      "color_hex": "CAB781"
+    },
+    {
+      "name": "Allen_12124_POrG",
+      "source": "Allen",
+      "label_id": 12124,
+      "anatomical_name": "posterior intermediate orbital gyrus",
+      "color_hex": "CAB781"
+    },
+    {
+      "name": "Allen_12125_LOrG",
+      "source": "Allen",
+      "label_id": 12125,
+      "anatomical_name": "lateral orbital gyrus",
+      "color_hex": "AB9158"
+    },
+    {
+      "name": "Allen_12126_PCLr",
+      "source": "Allen",
+      "label_id": 12126,
+      "anatomical_name": "paracentral lobule, rostral part",
+      "color_hex": "EDCF37"
+    },
+    {
+      "name": "Allen_12127_FrO",
+      "source": "Allen",
+      "label_id": 12127,
+      "anatomical_name": "frontal operculum",
+      "color_hex": "C2A335"
+    },
+    {
+      "name": "Allen_12132_PoCG",
+      "source": "Allen",
+      "label_id": 12132,
+      "anatomical_name": "postcentral gyrus",
+      "color_hex": "EC813B"
+    },
+    {
+      "name": "Allen_12133_SPL",
+      "source": "Allen",
+      "label_id": 12133,
+      "anatomical_name": "supraparietal lobule",
+      "color_hex": "E49C33"
+    },
+    {
+      "name": "Allen_12135_SMG",
+      "source": "Allen",
+      "label_id": 12135,
+      "anatomical_name": "supramarginal gyrus",
+      "color_hex": "D38E32"
+    },
+    {
+      "name": "Allen_12136_AnG",
+      "source": "Allen",
+      "label_id": 12136,
+      "anatomical_name": "angular gyrus",
+      "color_hex": "D38E32"
+    },
+    {
+      "name": "Allen_12137_PrCun",
+      "source": "Allen",
+      "label_id": 12137,
+      "anatomical_name": "precuneus",
+      "color_hex": "E49C33"
+    },
+    {
+      "name": "Allen_12138_PCLc",
+      "source": "Allen",
+      "label_id": 12138,
+      "anatomical_name": "paracentral lobule, caudal part",
+      "color_hex": "E49C33"
+    },
+    {
+      "name": "Allen_12140_STG",
+      "source": "Allen",
+      "label_id": 12140,
+      "anatomical_name": "superior temporal gyrus",
+      "color_hex": "D670A0"
+    },
+    {
+      "name": "Allen_12141_MTG",
+      "source": "Allen",
+      "label_id": 12141,
+      "anatomical_name": "middle temporal gyrus",
+      "color_hex": "D55C92"
+    },
+    {
+      "name": "Allen_12142_ITG",
+      "source": "Allen",
+      "label_id": 12142,
+      "anatomical_name": "inferior temporal gyrus",
+      "color_hex": "D55C92"
+    },
+    {
+      "name": "Allen_12143_FuGt",
+      "source": "Allen",
+      "label_id": 12143,
+      "anatomical_name": "occipitotemporal (fusiform) gyrus, temporal part",
+      "color_hex": "D55C92"
+    },
+    {
+      "name": "Allen_12144_TTG",
+      "source": "Allen",
+      "label_id": 12144,
+      "anatomical_name": "transverse temporal gyrus (Heschl's gyrus)",
+      "color_hex": "D670A0"
+    },
+    {
+      "name": "Allen_12145_PLT",
+      "source": "Allen",
+      "label_id": 12145,
+      "anatomical_name": "planum temporale",
+      "color_hex": "D670A0"
+    },
+    {
+      "name": "Allen_12146_TP",
+      "source": "Allen",
+      "label_id": 12146,
+      "anatomical_name": "temporal pole",
+      "color_hex": "C8538B"
+    },
+    {
+      "name": "Allen_12147_PLP",
+      "source": "Allen",
+      "label_id": 12147,
+      "anatomical_name": "planum polare",
+      "color_hex": "D670A0"
+    },
+    {
+      "name": "Allen_12149_OP",
+      "source": "Allen",
+      "label_id": 12149,
+      "anatomical_name": "occipital pole",
+      "color_hex": "C13331"
+    },
+    {
+      "name": "Allen_12150_Cun",
+      "source": "Allen",
+      "label_id": 12150,
+      "anatomical_name": "cuneus",
+      "color_hex": "C13331"
+    },
+    {
+      "name": "Allen_12151_LiG",
+      "source": "Allen",
+      "label_id": 12151,
+      "anatomical_name": "lingual gyrus",
+      "color_hex": "C13331"
+    },
+    {
+      "name": "Allen_12152_FuGo",
+      "source": "Allen",
+      "label_id": 12152,
+      "anatomical_name": "occipitotemporal (fusiform) gyrus, occipital part",
+      "color_hex": "D14D46"
+    },
+    {
+      "name": "Allen_12153_IOG",
+      "source": "Allen",
+      "label_id": 12153,
+      "anatomical_name": "inferior occipital gyrus",
+      "color_hex": "D14D46"
+    },
+    {
+      "name": "Allen_12154_SOG",
+      "source": "Allen",
+      "label_id": 12154,
+      "anatomical_name": "superior occipital gyrus",
+      "color_hex": "D14D46"
+    },
+    {
+      "name": "Allen_12157_CgGr",
+      "source": "Allen",
+      "label_id": 12157,
+      "anatomical_name": "cingulate gyrus, rostral (anterior) part",
+      "color_hex": "E26880"
+    },
+    {
+      "name": "Allen_12158_CgGc",
+      "source": "Allen",
+      "label_id": 12158,
+      "anatomical_name": "cingulate gyrus, caudal (posterior) part",
+      "color_hex": "DF4F72"
+    },
+    {
+      "name": "Allen_12159_IsCPH",
+      "source": "Allen",
+      "label_id": 12159,
+      "anatomical_name": "cingulo-parahippocampal isthmus",
+      "color_hex": "C4AD9A"
+    },
+    {
+      "name": "Allen_12160_SCG",
+      "source": "Allen",
+      "label_id": 12160,
+      "anatomical_name": "subcallosal gyrus (parolfactory gyrus)",
+      "color_hex": "E26880"
+    },
+    {
+      "name": "Allen_12163_APH",
+      "source": "Allen",
+      "label_id": 12163,
+      "anatomical_name": "anterior parahippocampal gyrus",
+      "color_hex": "D2BFB2"
+    },
+    {
+      "name": "Allen_12164_PPH",
+      "source": "Allen",
+      "label_id": 12164,
+      "anatomical_name": "posterior parahippocampal gyrus",
+      "color_hex": "C15184"
+    },
+    {
+      "name": "Allen_12166_AG",
+      "source": "Allen",
+      "label_id": 12166,
+      "anatomical_name": "ambiens gyrus",
+      "color_hex": "D2BFB2"
+    },
+    {
+      "name": "Allen_12171_HiH",
+      "source": "Allen",
+      "label_id": 12171,
+      "anatomical_name": "head of hippocampus",
+      "color_hex": "AA9DC6"
+    },
+    {
+      "name": "Allen_12173_HiB",
+      "source": "Allen",
+      "label_id": 12173,
+      "anatomical_name": "body of hippocampus",
+      "color_hex": "AA9DC6"
+    },
+    {
+      "name": "Allen_12174_HiT",
+      "source": "Allen",
+      "label_id": 12174,
+      "anatomical_name": "tail of hippocampus",
+      "color_hex": "AA9DC6"
+    },
+    {
+      "name": "Allen_12177_LIG",
+      "source": "Allen",
+      "label_id": 12177,
+      "anatomical_name": "long insular gyri",
+      "color_hex": "C45539"
+    },
+    {
+      "name": "Allen_12178_SIG",
+      "source": "Allen",
+      "label_id": 12178,
+      "anatomical_name": "short insular gyri",
+      "color_hex": "D16146"
+    },
+    {
+      "name": "Allen_12179_LI",
+      "source": "Allen",
+      "label_id": 12179,
+      "anatomical_name": "limen insula",
+      "color_hex": "D0D0D1"
+    },
+    {
+      "name": "Allen_12181_PTR",
+      "source": "Allen",
+      "label_id": 12181,
+      "anatomical_name": "pretectal region",
+      "color_hex": "A0C7D5"
+    },
+    {
+      "name": "Allen_12195_MTg",
+      "source": "Allen",
+      "label_id": 12195,
+      "anatomical_name": "midbrain tegmentum",
+      "color_hex": "5298AE"
+    },
+    {
+      "name": "Allen_12247_RN",
+      "source": "Allen",
+      "label_id": 12247,
+      "anatomical_name": "red nucleus",
+      "color_hex": "6CA9BF"
+    },
+    {
+      "name": "Allen_12251_SN",
+      "source": "Allen",
+      "label_id": 12251,
+      "anatomical_name": "substantia nigra",
+      "color_hex": "6CA9BF"
+    },
+    {
+      "name": "Allen_12292_SC",
+      "source": "Allen",
+      "label_id": 12292,
+      "anatomical_name": "superior colliculus",
+      "color_hex": "7EB3C9"
+    },
+    {
+      "name": "Allen_12305_IC",
+      "source": "Allen",
+      "label_id": 12305,
+      "anatomical_name": "inferior colliculus",
+      "color_hex": "7EB3C9"
+    },
+    {
+      "name": "Allen_12330_cpd",
+      "source": "Allen",
+      "label_id": 12330,
+      "anatomical_name": "cerebral peduncle (crus cerebri)",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_12354_scp",
+      "source": "Allen",
+      "label_id": 12354,
+      "anatomical_name": "superior cerebellar peduncle (brachium conjunctivum)",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_12369_Aq",
+      "source": "Allen",
+      "label_id": 12369,
+      "anatomical_name": "cerebral aqueduct",
+      "color_hex": "231F20"
+    },
+    {
+      "name": "Allen_12384_CBPV",
+      "source": "Allen",
+      "label_id": 12384,
+      "anatomical_name": "paravermis of cerebellum",
+      "color_hex": "4A8ECC"
+    },
+    {
+      "name": "Allen_12390_CBL",
+      "source": "Allen",
+      "label_id": 12390,
+      "anatomical_name": "lateral hemisphere of cerebellum",
+      "color_hex": "4A8ECC"
+    },
+    {
+      "name": "Allen_12405_PnBa",
+      "source": "Allen",
+      "label_id": 12405,
+      "anatomical_name": "basilar part of pons",
+      "color_hex": "7893C7"
+    },
+    {
+      "name": "Allen_12416_PnTg",
+      "source": "Allen",
+      "label_id": 12416,
+      "anatomical_name": "pontine tegmentum",
+      "color_hex": "6586BF"
+    },
+    {
+      "name": "Allen_12535_MoPy",
+      "source": "Allen",
+      "label_id": 12535,
+      "anatomical_name": "pyramidal part of medulla oblongata",
+      "color_hex": "979ECB"
+    },
+    {
+      "name": "Allen_12538_MoTg",
+      "source": "Allen",
+      "label_id": 12538,
+      "anatomical_name": "tegmentum of medulla oblongata",
+      "color_hex": "838BC1"
+    },
+    {
+      "name": "Allen_12600_IO",
+      "source": "Allen",
+      "label_id": 12600,
+      "anatomical_name": "inferior olive",
+      "color_hex": "3E4D89"
+    },
+    {
+      "name": "Allen_12741_icp",
+      "source": "Allen",
+      "label_id": 12741,
+      "anatomical_name": "inferior cerebellar peduncle",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_12768_mcp",
+      "source": "Allen",
+      "label_id": 12768,
+      "anatomical_name": "middle cerebellar peduncle",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_12805_4V",
+      "source": "Allen",
+      "label_id": 12805,
+      "anatomical_name": "fourth ventricle",
+      "color_hex": "231F20"
+    },
+    {
+      "name": "Allen_12826_cec",
+      "source": "Allen",
+      "label_id": 12826,
+      "anatomical_name": "central canal of medulla oblongata",
+      "color_hex": "231F20"
+    },
+    {
+      "name": "Allen_13045_MiN",
+      "source": "Allen",
+      "label_id": 13045,
+      "anatomical_name": "midline nuclear complex",
+      "color_hex": "A554A0"
+    },
+    {
+      "name": "Allen_13229_LOG",
+      "source": "Allen",
+      "label_id": 13229,
+      "anatomical_name": "lateral olfactory gyrus",
+      "color_hex": "AA9DC6"
+    },
+    {
+      "name": "Allen_13230_PaO",
+      "source": "Allen",
+      "label_id": 13230,
+      "anatomical_name": "parietal operculum",
+      "color_hex": "E8AF66"
+    },
+    {
+      "name": "Allen_146034754_PuPV",
+      "source": "Allen",
+      "label_id": 146034754,
+      "anatomical_name": "posteroventral putamen",
+      "color_hex": "A8B485"
+    },
+    {
+      "name": "Allen_146034872_PaCG",
+      "source": "Allen",
+      "label_id": 146034872,
+      "anatomical_name": "paracingulate gyrus",
+      "color_hex": "EAA6AF"
+    },
+    {
+      "name": "Allen_146034876_RoG",
+      "source": "Allen",
+      "label_id": 146034876,
+      "anatomical_name": "rostral gyrus",
+      "color_hex": "B8A26D"
+    },
+    {
+      "name": "Allen_146034884_FMG",
+      "source": "Allen",
+      "label_id": 146034884,
+      "anatomical_name": "frontomarginal gyrus",
+      "color_hex": "EECF38"
+    },
+    {
+      "name": "Allen_146034888_FP",
+      "source": "Allen",
+      "label_id": 146034888,
+      "anatomical_name": "frontal pole",
+      "color_hex": "EAD180"
+    },
+    {
+      "name": "Allen_146034892_PRG",
+      "source": "Allen",
+      "label_id": 146034892,
+      "anatomical_name": "perirhinal gyrus ( rostral part of FuGt)",
+      "color_hex": "D55C92"
+    },
+    {
+      "name": "Allen_266441621_or",
+      "source": "Allen",
+      "label_id": 266441621,
+      "anatomical_name": "optic radiation",
+      "color_hex": "F2F1F0"
+    },
+    {
+      "name": "Allen_266441657_xLV",
+      "source": "Allen",
+      "label_id": 266441657,
+      "anatomical_name": "atrium of lateral ventricle",
+      "color_hex": "231F20"
+    }
+  ]
+}
